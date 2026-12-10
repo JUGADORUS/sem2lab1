@@ -3,7 +3,7 @@ using Ninject;
 using Presenter;
 using sem2lab1;
 using WindowsForms;
-using static System.Windows.Forms.AxHost;
+
 namespace AppWork
 {
     internal class StartProgram
@@ -43,7 +43,6 @@ namespace AppWork
             {
                 Console.WriteLine("Ввод не распознан.");
             }
-
         }
     }
 }

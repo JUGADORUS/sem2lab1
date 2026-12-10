@@ -63,11 +63,10 @@ namespace sem2lab1
         {
             const string AddNewBuyerCommand = "1";
             const string RemoveClientCommand = "2";
-            const string ReadClientInfoCommand = "3";
-            const string ChangeClientInfoCommand = "4";
-            const string ShowAllClientsInfoCommand = "5";
-            const string GroupByFavouriteDrugCommand = "6";
-            const string ShowDistrictStatisticsCommand = "7";
+            const string ChangeClientInfoCommand = "3";
+            const string ShowAllClientsInfoCommand = "4";
+            const string GroupByFavouriteDrugCommand = "5";
+            const string ShowDistrictStatisticsCommand = "6";
 
 
             while (true)
@@ -78,7 +77,6 @@ namespace sem2lab1
                 Console.WriteLine($"Что вы хотите сделать?\n" +
                     $"{AddNewBuyerCommand} - Добавить нового клиента в базу\n" +
                     $"{RemoveClientCommand} - Ликвидировать клиента\n" +
-                    $"{ReadClientInfoCommand} - Пробить клиента по глазу бога\n" +
                     $"{ChangeClientInfoCommand} - Внушить клиенту новую информацию\n" +
                     $"{ShowAllClientsInfoCommand} - Показать информацию о всех клиентах\n" +
                     $"{GroupByFavouriteDrugCommand} - Группировать по любимому котику\n" +
@@ -153,30 +151,6 @@ namespace sem2lab1
                 Console.WriteLine("Неверный ввод");
             }
         }
-
-        //private void ReadClientInfo()
-        //{
-        //    Console.WriteLine("Кого вы хотите проверить с глазом бога? Введите Id: ");
-        //    ShowAllClients();
-
-        //    if (int.TryParse(Console.ReadLine(), out int id))
-        //    {
-        //        DrugBuyerDto buyer = drugLaboratory.FindBuyerById(id);
-
-        //        if (buyer != null)
-        //        {
-        //            Console.WriteLine($"ID:{buyer.Id} - {buyer.Name}, район - {buyer.District}, любимый котик - {buyer.FavouriteDrug}");
-        //        }
-        //        else
-        //        {
-        //            Console.WriteLine("Клиент с таким Id не найден");
-        //        }
-        //    }
-        //    else
-        //    {
-        //        Console.WriteLine("Неверный ввод");
-        //    }
-        //}
 
         private void ChangeClientInformation()
         {
