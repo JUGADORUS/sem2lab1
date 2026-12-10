@@ -1,11 +1,7 @@
 ﻿using BusinessLogic;
 using Shared;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace ViewModel
@@ -62,6 +58,30 @@ namespace ViewModel
                 OnPropertyChanged(nameof(Message));
             }
         }
+        public string SelectedDrug
+        {
+            get
+            {
+                return _selectedDrug;
+            }
+            set
+            {
+                _selectedDrug = value;
+                OnPropertyChanged(nameof(SelectedDrug));
+            }
+        }
+        public string Statistics
+        {
+            get
+            {
+                return _statistics;
+            }
+            set
+            {
+                _statistics = value;
+                OnPropertyChanged(nameof(Statistics));
+            }
+        }
 
         public ICommand AddBuyerCommand { get; private set; }
         public ICommand RemoveBuyerCommand { get; private set; }
@@ -71,11 +91,13 @@ namespace ViewModel
         public ICommand StatisticsCommand { get; private set; }
 
         private DrugBuyerDto _selectedBuyer;
+        private string _selectedDrug;
         private readonly IDrugLaboratory _model;
         private string _name;
         private string _district;
         private string _favouriteDrug;
         private string _message;
+        private string _statistics;
 
         public DrugViewModel(IDrugLaboratory model)
         {
@@ -92,6 +114,8 @@ namespace ViewModel
             RemoveBuyerCommand = new RelayCommand(RemoveBuyer);
             UpdateBuyerCommand = new RelayCommand(UpdateBuyer);
             AllBuyersCommand = new RelayCommand(RefreshAll);
+            BuyersByDrugCommand = new RelayCommand(ShowBuyersByDrug);
+            StatisticsCommand = new RelayCommand(ShowStatistics);
 
             RefreshAll();
 
@@ -198,6 +222,41 @@ namespace ViewModel
         {
             Message = $"Покупатель {e.Buyer.Name} успешно обновлён";
             RefreshAll();
+        }
+
+        private void ShowBuyersByDrug()
+        {
+            if(string.IsNullOrWhiteSpace(SelectedDrug))
+            {
+                Message = "Выберите котика";
+                return;
+            }
+
+            Buyers.Clear();
+
+            foreach(DrugBuyerDto buyer in _model.GetBuyersByDrug(SelectedDrug))
+            {
+                Buyers.Add(buyer);
+            }
+        }
+
+        private void ShowStatistics()
+        {
+            var statistics = _model.GetDistrictStatistics();
+
+            string statisticString = "";
+
+            foreach(var district in statistics)
+            {
+                statisticString += $"Район: {district.Key}\n";
+
+                foreach(var drug in district.Value)
+                {
+                    statisticString += $"  Котик: {drug.Key}, Количество: {drug.Value}\n";
+                }
+            }
+
+            Statistics = statisticString;
         }
     }
 }
