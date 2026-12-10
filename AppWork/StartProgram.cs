@@ -1,8 +1,12 @@
 ﻿using BusinessLogic;
+using WpfApplication = System.Windows.Application;
+using WpfShutdownMode = System.Windows.ShutdownMode;
 using Ninject;
 using Presenter;
 using sem2lab1;
+using ViewModel;
 using WindowsForms;
+using WPF_View;
 
 namespace AppWork
 {
@@ -11,38 +15,45 @@ namespace AppWork
         [STAThread]
         static void Main()
         {
-            Console.WriteLine("Выберите интерфейс:");
-            Console.WriteLine("1. Windows Forms");
-            Console.WriteLine("2. Консоль");
-            string choice = Console.ReadLine();
-
             IKernel kernel = new StandardKernel(new SimpleConfigModule());
             IDrugLaboratory drugLaboratory = kernel.Get<IDrugLaboratory>();
 
-            if (choice == "1")
-            {
-                Starter.Initialize();
+            WpfApplication app = new WpfApplication();
+            app.ShutdownMode = WpfShutdownMode.OnExplicitShutdown;
 
-                StartForm startForm = new StartForm();
+            ViewManager viewManager = new ViewManager();
+            viewManager.Register<StartViewModel, StartWindow>();
+            viewManager.Register<DrugViewModel, MainWindow>();
+            viewManager.Register<StatisticsViewModel, StatisticsWindow>();
 
-                if (startForm.ShowDialog() == DialogResult.OK)
-                {
-                    MainForm mainForm = new MainForm();
-                    DrugPresenter presenter = new DrugPresenter(mainForm, drugLaboratory);
+            StartViewModel startVm = new StartViewModel();
+            DrugViewModel mainVm = new DrugViewModel(drugLaboratory);
+            StatisticsViewModel statsVm = new StatisticsViewModel(drugLaboratory);
 
-                    Starter.StartForm(mainForm);
-                }
-            }
-            else if (choice == "2")
+            startVm.EnterRequested += () =>
             {
-                ConsoleView consoleView = new ConsoleView();
-                DrugPresenter presenter = new DrugPresenter(consoleView, drugLaboratory);
-                consoleView.Run();
-            }
-            else
+                mainVm.Initialize(vm => viewManager.ShowView(mainVm));
+                viewManager.CloseView<StartViewModel>();
+            };
+
+            startVm.ExitRequested += () =>
             {
-                Console.WriteLine("Ввод не распознан.");
-            }
+                viewManager.ExitApplication();
+            };
+
+            mainVm.StatisticsRequested += () =>
+            {
+                statsVm.Initialize(vm => viewManager.ShowView(statsVm));
+            };
+
+            statsVm.BackRequested += () =>
+            {
+                viewManager.CloseView<StatisticsViewModel>();
+            };
+
+
+            startVm.Initialize(vm => viewManager.ShowView(startVm));
+            app.Run();
         }
     }
 }

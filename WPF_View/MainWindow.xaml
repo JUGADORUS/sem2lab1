@@ -1,4 +1,4 @@
-﻿<Window x:Class="WPF_View.MainWindow"
+﻿<local:View x:Class="WPF_View.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,27 +8,42 @@
         Title="MainWindow" Height="768" Width="1339"
         WindowStartupLocation="CenterScreen">
     <Grid>
-        <Label x:Name="Name_Label" Content="ФИО нарколюбителя:" HorizontalAlignment="Left" Margin="85,268,0,0" VerticalAlignment="Top" Width="232" FontSize="22" Height="40"/>
-        <Label x:Name="District_Label" Content="Район:" HorizontalAlignment="Left" Margin="85,308,0,0" VerticalAlignment="Top" Width="232" FontSize="22" Height="40"/>
-        <Label x:Name="FavouriteDrug_Label" Content="Любимая дрянь:" HorizontalAlignment="Left" Margin="85,355,0,0" VerticalAlignment="Top" Width="232" Height="40" FontSize="22"/>
-        <TextBox x:Name="District_TextBox" HorizontalAlignment="Left" Margin="322,313,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
-        <TextBox x:Name="Name_TextBox" HorizontalAlignment="Left" Margin="322,268,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
-        <TextBox x:Name="FavouriteDrug_TextBox" HorizontalAlignment="Left" Margin="322,355,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
-        <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" Margin="870,101,286,609"/>
-        <Button Content="Button" HorizontalAlignment="Left" Margin="1145,122,0,0" VerticalAlignment="Top"/>
-        <Button Content="Button" HorizontalAlignment="Left" Margin="1165,701,0,0" VerticalAlignment="Top"/>
+        <Label Content="ФИО нарколюбителя:" HorizontalAlignment="Left" Margin="85,268,0,0" VerticalAlignment="Top" Width="232" FontSize="22" Height="40"/>
+        <Label Content="Район:" HorizontalAlignment="Left" Margin="85,308,0,0" VerticalAlignment="Top" Width="232" FontSize="22" Height="40"/>
+        <Label Content="Любимая дрянь:" HorizontalAlignment="Left" Margin="85,355,0,0" VerticalAlignment="Top" Width="232" Height="40" FontSize="22"/>
 
-        <StackPanel Orientation="Horizontal" Margin="60,469,676,170">
-            <Button x:Name="Create_Button" HorizontalAlignment="Left" Margin="301,479,0,0" VerticalAlignment="Top" Width="284" Height="63" FontSize="24">
+        <TextBox HorizontalAlignment="Left" Margin="322,268,0,0" TextWrapping="Wrap" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
+        <TextBox HorizontalAlignment="Left" Margin="322,313,0,0" TextWrapping="Wrap" Text="{Binding District, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
+        <TextBox HorizontalAlignment="Left" Margin="322,355,0,0" TextWrapping="Wrap" Text="{Binding FavouriteDrug, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
+
+        <TextBlock Text="{Binding Message}" Foreground="DarkRed" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" HorizontalAlignment="Left" Margin="85,420,0,0" VerticalAlignment="Top" Width="485" Height="60"/>
+
+        <ListBox ItemsSource="{Binding UniqueDrugs}" SelectedItem="{Binding SelectedDrug}" Margin="627,122,270,590" FontSize="16"/>
+
+        <Button Command="{Binding BuyersByDrugCommand}" FontSize="16" Margin="1080,122,150,590">
+            <TextBlock Text="Фильтр" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/>
+        </Button>
+
+        <Button Command="{Binding AllBuyersCommand}" FontSize="16" Margin="1204,122,32,590">
+            <TextBlock Text="Обновить список" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Height="44"/>
+        </Button>
+
+        <DataGrid ItemsSource="{Binding Buyers}" SelectedItem="{Binding SelectedBuyer}" IsReadOnly="True" Margin="627,176,32,249" FontSize="16"/>
+
+        <StackPanel Orientation="Horizontal" Margin="85,540,381,0" VerticalAlignment="Top">
+            <Button Command="{Binding AddBuyerCommand}" Width="284" Height="63" FontSize="24" Margin="0,0,10,0">
                 <TextBlock Text="Добавить в базу торчка" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/>
             </Button>
-            <Button x:Name="Change_Button" HorizontalAlignment="Left" Margin="63,437,0,0" VerticalAlignment="Top" Width="284" Height="63" FontSize="24">
-                <TextBlock Text="Изменить информацию о торчке" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Width="284" Height="63"/>
+
+            <Button Command="{Binding UpdateBuyerCommand}" Width="284" Height="63" FontSize="24" Margin="0,0,10,0">
+                <TextBlock Text="Изменить информацию о торчке" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/>
             </Button>
-            <Button x:Name="Delete_Button" HorizontalAlignment="Left" Margin="503,409,0,0" VerticalAlignment="Top" Width="284" Height="63" FontSize="24">
+
+            <Button Command="{Binding RemoveBuyerCommand}" Width="284" Height="63" FontSize="24">
                 <TextBlock Text="Ликвидировать негодника" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/>
             </Button>
         </StackPanel>
-        <DataGrid d:ItemsSource="{d:SampleData ItemCount=5}" Margin="870,307,69,313"/>
+
+        <Button Command="{Binding StatisticsCommand}" Content="Создать отчет" HorizontalAlignment="Left" Margin="1198,661,0,0" VerticalAlignment="Top" Height="41" Width="109"/>
     </Grid>
-</Window>
+</local:View>

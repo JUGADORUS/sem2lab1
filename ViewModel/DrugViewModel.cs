@@ -90,6 +90,8 @@ namespace ViewModel
         public ICommand BuyersByDrugCommand { get; private set; }
         public ICommand StatisticsCommand { get; private set; }
 
+        public event Action StatisticsRequested;
+
         private DrugBuyerDto _selectedBuyer;
         private string _selectedDrug;
         private readonly IDrugLaboratory _model;
@@ -116,6 +118,8 @@ namespace ViewModel
             AllBuyersCommand = new RelayCommand(RefreshAll);
             BuyersByDrugCommand = new RelayCommand(ShowBuyersByDrug);
             StatisticsCommand = new RelayCommand(ShowStatistics);
+
+            StatisticsCommand = new RelayCommand(() => StatisticsRequested?.Invoke());
 
             RefreshAll();
 
