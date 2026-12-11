@@ -4,14 +4,25 @@
         xmlns:local="clr-namespace:WPF_View"
         Title="Статистика по районам"
         Height="450" Width="800"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
 
     <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/WPF_View;component/Images/Inside_Van.png"/>
+        </Grid.Background>
         <Label Content="Статистика по районам"
                HorizontalAlignment="Center"
                VerticalAlignment="Top"
                FontSize="24"
-               Margin="0,10,0,0"/>
+               Margin="0,10,0,0">
+            <Label.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF42876C"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Background>
+        </Label>
 
         <ScrollViewer Margin="30,65,30,65"
                       VerticalScrollBarVisibility="Auto">
@@ -29,6 +40,13 @@
                 Margin="0,0,30,15"
                 Width="120"
                 Height="35"
-                FontSize="16"/>
+                FontSize="16" BorderBrush="White" Foreground="White">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF0F442F"/>
+                    <GradientStop Color="#FF488F73" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
     </Grid>
 </local:View>

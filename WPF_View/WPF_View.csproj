@@ -115,5 +115,17 @@
       <Name>ViewModel</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Background.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Door.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Inside_Van.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\medical-plastic-syringe-with-red-liquid-injection-syringe-needles-medical-equipment-healthcare-illustration-in-flat-style-vector-Photoroom.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

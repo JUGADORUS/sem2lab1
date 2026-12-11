@@ -6,10 +6,59 @@
         xmlns:local="clr-namespace:WPF_View"
         mc:Ignorable="d"
         Title="StartWindow" Height="607" Width="1080"
-        WindowStartupLocation="CenterScreen">
-    <Grid>
-        <Button Content="Вход" Command="{Binding EnterCommand}" HorizontalAlignment="Center" VerticalAlignment="Center" Height="51" Width="164" FontSize="18"/>
-        <Button Content="Выход" Command="{Binding ExitCommand}" HorizontalAlignment="Center" Margin="0,354,0,0" VerticalAlignment="Top" Height="51" Width="164" FontSize="18"/>
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <local:View.Resources>
+        <Style x:Key="ButtonStyle1" TargetType="{x:Type Button}">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                SnapsToDevicePixels="true"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="#6600FF00"/>
+                                <Setter Property="BorderBrush" TargetName="border" Value="#FF00FF00"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="border" Value="#9900CC00"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </local:View.Resources>
 
+    <Grid>
+        <Image Source="/Images/background.png" Stretch="Fill"/>
+
+        <Button x:Name="Start_Button" 
+                Style="{StaticResource ButtonStyle1}" 
+                Command="{Binding EnterCommand}" 
+                HorizontalAlignment="Left" VerticalAlignment="Top" 
+                Margin="627,314,0,0" Height="183" Width="69" 
+                BorderBrush="{x:Null}" Cursor="Hand">
+            <Button.Background>
+                <ImageBrush ImageSource="/WPF_View;component/Images/Door.png"/>
+            </Button.Background>
+        </Button>
+
+        <Button Content="Выход" 
+                Command="{Binding ExitCommand}" 
+                HorizontalAlignment="Left" VerticalAlignment="Top" 
+                Margin="25,529,0,0" Height="36" Width="118" 
+                FontSize="22" BorderBrush="White" Foreground="White">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF0F442F"/>
+                    <GradientStop Color="#FF488F73" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
     </Grid>
 </local:View>

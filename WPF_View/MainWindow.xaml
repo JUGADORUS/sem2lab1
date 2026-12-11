@@ -6,44 +6,110 @@
         xmlns:local="clr-namespace:WPF_View"
         mc:Ignorable="d"
         Title="MainWindow" Height="768" Width="1339"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
     <Grid>
-        <Label Content="ФИО нарколюбителя:" HorizontalAlignment="Left" Margin="85,268,0,0" VerticalAlignment="Top" Width="232" FontSize="22" Height="40"/>
-        <Label Content="Район:" HorizontalAlignment="Left" Margin="85,308,0,0" VerticalAlignment="Top" Width="232" FontSize="22" Height="40"/>
-        <Label Content="Любимая дрянь:" HorizontalAlignment="Left" Margin="85,355,0,0" VerticalAlignment="Top" Width="232" Height="40" FontSize="22"/>
+        <Grid.Background>
+            <ImageBrush ImageSource="/WPF_View;component/Images/Inside_Van.png"/>
+        </Grid.Background>
+        <Label Content="ФИО нарколюбителя:" HorizontalAlignment="Left" Margin="85,268,0,0" VerticalAlignment="Top" Width="232" FontSize="22" Height="40">
+            <Label.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF42876C"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Background>
+        </Label>
+        <Label Content="Район:" HorizontalAlignment="Left" Margin="85,311,0,0" VerticalAlignment="Top" Width="232" FontSize="22" Height="40">
+            <Label.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF42876C"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Background>
+        </Label>
+        <Label Content="Любимая дрянь:" HorizontalAlignment="Left" Margin="85,355,0,0" VerticalAlignment="Top" Width="232" Height="40" FontSize="22">
+            <Label.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF42876C"/>
+                    <GradientStop Color="White" Offset="1"/>
+                </LinearGradientBrush>
+            </Label.Background>
+        </Label>
 
         <TextBox HorizontalAlignment="Left" Margin="322,268,0,0" TextWrapping="Wrap" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
-        <TextBox HorizontalAlignment="Left" Margin="322,313,0,0" TextWrapping="Wrap" Text="{Binding District, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
+        <TextBox HorizontalAlignment="Left" Margin="322,311,0,0" TextWrapping="Wrap" Text="{Binding District, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
         <TextBox HorizontalAlignment="Left" Margin="322,355,0,0" TextWrapping="Wrap" Text="{Binding FavouriteDrug, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="248" Height="40" FontSize="22"/>
 
         <TextBlock Text="{Binding Message}" Foreground="DarkRed" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" HorizontalAlignment="Left" Margin="85,420,0,0" VerticalAlignment="Top" Width="485" Height="60"/>
 
-        <ListBox ItemsSource="{Binding UniqueDrugs}" SelectedItem="{Binding SelectedDrug}" Margin="627,122,270,590" FontSize="16"/>
+        <ListBox ItemsSource="{Binding UniqueDrugs}" 
+         SelectedItem="{Binding SelectedDrug}" 
+         HorizontalAlignment="Left" VerticalAlignment="Top"
+         Margin="627,106,0,0" Width="448" Height="56"
+         FontSize="18"/>
 
-        <Button Command="{Binding BuyersByDrugCommand}" FontSize="16" Margin="1080,122,150,590">
+        <Button Command="{Binding BuyersByDrugCommand}" FontSize="16" Margin="1080,106,150,590" BorderBrush="White" Foreground="White">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF0F442F"/>
+                    <GradientStop Color="#FF488F73" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
             <TextBlock Text="Фильтр" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/>
         </Button>
 
-        <Button Command="{Binding AllBuyersCommand}" FontSize="16" Margin="1204,122,32,590">
+        <Button Command="{Binding AllBuyersCommand}" FontSize="16" Margin="1204,106,32,590" BorderBrush="White" Foreground="White">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF0F442F"/>
+                    <GradientStop Color="#FF488F73" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
             <TextBlock Text="Обновить список" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Height="44"/>
         </Button>
 
         <DataGrid ItemsSource="{Binding Buyers}" SelectedItem="{Binding SelectedBuyer}" IsReadOnly="True" Margin="627,176,32,249" FontSize="16"/>
 
         <StackPanel Orientation="Horizontal" Margin="85,540,381,0" VerticalAlignment="Top">
-            <Button Command="{Binding AddBuyerCommand}" Width="284" Height="63" FontSize="24" Margin="0,0,10,0">
+            <Button x:Name="Create_Button" Command="{Binding AddBuyerCommand}" Width="284" Height="63" FontSize="24" Margin="0,0,10,0" Foreground="White" BorderBrush="White">
+                <Button.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF0F442F"/>
+                        <GradientStop Color="#FF488F73" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.Background>
                 <TextBlock Text="Добавить в базу торчка" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/>
             </Button>
 
-            <Button Command="{Binding UpdateBuyerCommand}" Width="284" Height="63" FontSize="24" Margin="0,0,10,0">
+            <Button x:Name="Change_Button" Command="{Binding UpdateBuyerCommand}" Width="284" Height="63" FontSize="24" Margin="0,0,10,0" BorderBrush="White" Foreground="White">
+                <Button.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF0F442F"/>
+                        <GradientStop Color="#FF488F73" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.Background>
                 <TextBlock Text="Изменить информацию о торчке" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/>
             </Button>
 
-            <Button Command="{Binding RemoveBuyerCommand}" Width="284" Height="63" FontSize="24">
+            <Button Command="{Binding RemoveBuyerCommand}" Width="284" Height="63" FontSize="24" BorderBrush="White" Foreground="White">
+                <Button.Background>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="#FF0F442F"/>
+                        <GradientStop Color="#FF488F73" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.Background>
                 <TextBlock Text="Ликвидировать негодника" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"/>
             </Button>
         </StackPanel>
 
-        <Button Command="{Binding StatisticsCommand}" Content="Создать отчет" HorizontalAlignment="Left" Margin="1198,661,0,0" VerticalAlignment="Top" Height="41" Width="109"/>
+        <Button Command="{Binding StatisticsCommand}" Content="Создать отчет" HorizontalAlignment="Left" Margin="1184,655,0,0" VerticalAlignment="Top" Height="47" Width="123" BorderBrush="White" Foreground="White" FontSize="16">
+            <Button.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="#FF0F442F"/>
+                    <GradientStop Color="#FF488F73" Offset="1"/>
+                </LinearGradientBrush>
+            </Button.Background>
+        </Button>
     </Grid>
 </local:View>
