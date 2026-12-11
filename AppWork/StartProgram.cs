@@ -2,11 +2,9 @@
 using WpfApplication = System.Windows.Application;
 using WpfShutdownMode = System.Windows.ShutdownMode;
 using Ninject;
-using Presenter;
-using sem2lab1;
 using ViewModel;
-using WindowsForms;
 using WPF_View;
+
 
 namespace AppWork
 {

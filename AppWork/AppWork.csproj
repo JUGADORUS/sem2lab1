@@ -17,10 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj" />
-    <ProjectReference Include="..\Presenter\Presenter.csproj" />
-    <ProjectReference Include="..\sem2lab1\Console.csproj" />
     <ProjectReference Include="..\ViewModel\ViewModel.csproj" />
-    <ProjectReference Include="..\WindowsForms\WindowsForms.csproj" />
     <ProjectReference Include="..\WPF_View\WPF_View.csproj" />
   </ItemGroup>
 
