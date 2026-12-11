@@ -26,10 +26,7 @@ namespace ViewModel
                 OnCloseRequested(viewModel);
             };
 
-            viewModel.ExitRequested += () =>
-            {
-                ExitRequested?.Invoke();
-            };
+            viewModel.ExitRequested += () => ExitRequested?.Invoke();
 
             viewModel.Initialize(OnViewModelReady);
         }
@@ -45,11 +42,9 @@ namespace ViewModel
 
         private void OpenStatistics()
         {
-            StatisticsViewModel viewModel =
-                new StatisticsViewModel(_model);
+            StatisticsViewModel viewModel = new StatisticsViewModel(_model);
 
-            viewModel.BackRequested += () =>
-                OnCloseRequested(viewModel);
+            viewModel.BackRequested += () => OnCloseRequested(viewModel);
 
             viewModel.Initialize(OnViewModelReady);
         }

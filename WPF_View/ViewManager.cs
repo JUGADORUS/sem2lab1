@@ -28,15 +28,12 @@ namespace WPF_View
             public static View CurrentView { get; set; }
         }
 
-        public void Register<TViewModel, TView>()
-            where TViewModel : ViewModel.ViewModel
-            where TView : View, new()
+        public void Register<TViewModel, TView>() where TViewModel : ViewModel.ViewModel where TView : View, new()
         {
             ViewFactoryStorage<TViewModel>.CreateView = () => new TView();
         }
 
-        public void ShowView<TViewModel>(TViewModel viewModel)
-    where TViewModel : ViewModel.ViewModel
+        public void ShowView<TViewModel>(TViewModel viewModel) where TViewModel : ViewModel.ViewModel
         {
             var createView = ViewFactoryStorage<TViewModel>.CreateView;
 
@@ -67,8 +64,7 @@ namespace WPF_View
             _viewModelManager.Start();
         }
 
-        public void CloseView<TViewModel>()
-            where TViewModel : ViewModel.ViewModel
+        public void CloseView<TViewModel>() where TViewModel : ViewModel.ViewModel
         {
             ViewFactoryStorage<TViewModel>.CurrentView?.Close();
             ViewFactoryStorage<TViewModel>.CurrentView = null;
