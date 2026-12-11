@@ -35,6 +35,7 @@
     </local:View.Resources>
 
     <Grid>
+        
         <Image Source="/Images/background.png" Stretch="Fill"/>
 
         <Button x:Name="Start_Button" 
