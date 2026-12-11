@@ -16,6 +16,10 @@ namespace ViewModel
             _model = model;
         }
 
+        /// <summary>
+        /// Создаёт и инициализирует стартовую ViewModel,
+        /// подписывается на события входа и выхода из приложения.
+        /// </summary>
         public void Start()
         {
             StartViewModel viewModel = new StartViewModel();

@@ -28,11 +28,25 @@ namespace WPF_View
             public static View CurrentView { get; set; }
         }
 
+        /// <summary>
+        /// Регистрирует фабрику создания представления для указанного типа ViewModel.
+        /// </summary>
+        /// <typeparam name="TViewModel">Тип ViewModel.</typeparam>
+        /// <typeparam name="TView">Тип соответствующего представления.</typeparam>
         public void Register<TViewModel, TView>() where TViewModel : ViewModel.ViewModel where TView : View, new()
         {
             ViewFactoryStorage<TViewModel>.CreateView = () => new TView();
         }
 
+        /// <summary>
+        /// Создаёт представление, привязывает к нему ViewModel
+        /// и отображает окно.
+        /// </summary>
+        /// <typeparam name="TViewModel">Тип ViewModel.</typeparam>
+        /// <param name="viewModel">ViewModel, привязываемая к представлению.</param>
+        /// <exception cref="InvalidOperationException">
+        /// Представление для указанного типа ViewModel не зарегистрировано.
+        /// </exception>
         public void ShowView<TViewModel>(TViewModel viewModel) where TViewModel : ViewModel.ViewModel
         {
             var createView = ViewFactoryStorage<TViewModel>.CreateView;
@@ -59,17 +73,27 @@ namespace WPF_View
             view.Show();
         }
 
+        /// <summary>
+        /// Запускает работу ViewModelManager.
+        /// </summary>
         public void Start()
         {
             _viewModelManager.Start();
         }
 
+        /// <summary>
+        /// Закрывает текущее представление указанного типа ViewModel.
+        /// </summary>
+        /// <typeparam name="TViewModel">Тип ViewModel.</typeparam>
         public void CloseView<TViewModel>() where TViewModel : ViewModel.ViewModel
         {
             ViewFactoryStorage<TViewModel>.CurrentView?.Close();
             ViewFactoryStorage<TViewModel>.CurrentView = null;
         }
 
+        /// <summary>
+        /// Завершает работу приложения.
+        /// </summary>
         public void ExitApplication()
         {
             Application.Current.Shutdown();

@@ -15,6 +15,11 @@ namespace ViewModel
         public event Action EnterRequested;
         public event Action ExitRequested;
 
+        /// <summary>
+        /// Инициализирует стартовую ViewModel,
+        /// создаёт команды входа и выхода из приложения.
+        /// </summary>
+        /// <param name="callback">Метод обратного вызова для уведомления о готовности ViewModel.</param>
         public override void Initialize(Action<ViewModel> callback)
         {
             EnterCommand = new RelayCommand(() => EnterRequested?.Invoke());

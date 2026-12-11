@@ -12,6 +12,10 @@ namespace ViewModel
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        /// <summary>
+        /// Определяет общий метод инициализации ViewModel.
+        /// </summary>
+        /// <param name="callback">Метод обратного вызова для уведомления о готовности ViewModel.</param>
         public abstract void Initialize(Action<ViewModel> callback);
     }
 }

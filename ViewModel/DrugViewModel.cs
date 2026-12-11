@@ -70,6 +70,18 @@ namespace ViewModel
                 OnPropertyChanged(nameof(SelectedDrug));
             }
         }
+        public DrugBuyerDto SelectedBuyer
+        {
+            get
+            {
+                return _selectedBuyer;
+            }
+            set
+            {
+                _selectedBuyer = value;
+                OnPropertyChanged(nameof(SelectedBuyer));
+            }
+        }
 
         public ICommand AddBuyerCommand { get; private set; }
         public ICommand RemoveBuyerCommand { get; private set; }
@@ -93,6 +105,13 @@ namespace ViewModel
             _model = model;
         }
 
+        /// <summary>
+        /// Инициализирует ViewModel, подписывается на события модели,
+        /// создаёт команды и загружает начальные данные.
+        /// </summary>
+        /// <param name="callback">
+        /// Метод обратного вызова для уведомления о готовности ViewModel.
+        /// </param>
         public override void Initialize(Action<ViewModel> callback)
         {
             _model.BuyerAdded += OnBuyerAdded;
@@ -109,19 +128,6 @@ namespace ViewModel
             RefreshAll();
 
             callback(this);
-        }
-
-        public DrugBuyerDto SelectedBuyer
-        {
-            get
-            {
-                return _selectedBuyer;
-            }
-            set
-            {
-                _selectedBuyer = value;
-                OnPropertyChanged(nameof(SelectedBuyer));
-            }
         }
 
         private void RefreshAll()

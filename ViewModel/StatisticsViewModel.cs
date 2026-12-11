@@ -18,7 +18,6 @@ namespace ViewModel
                 OnPropertyChanged(nameof(Statistics));
             }
         }
-
         public ICommand BackCommand { get; private set; }
         public event Action BackRequested;
 
@@ -27,6 +26,11 @@ namespace ViewModel
             _model = model;
         }
 
+        /// <summary>
+        /// Инициализирует ViewModel статистики, создаёт команду
+        /// возврата и загружает статистику по районам.
+        /// </summary>
+        /// <param name="callback">Метод обратного вызова для уведомления о готовности ViewModel.</param>
         public override void Initialize(Action<ViewModel> callback)
         {
             BackCommand = new RelayCommand(() => BackRequested?.Invoke());
