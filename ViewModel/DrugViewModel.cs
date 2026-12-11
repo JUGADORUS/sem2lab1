@@ -70,18 +70,6 @@ namespace ViewModel
                 OnPropertyChanged(nameof(SelectedDrug));
             }
         }
-        public string Statistics
-        {
-            get
-            {
-                return _statistics;
-            }
-            set
-            {
-                _statistics = value;
-                OnPropertyChanged(nameof(Statistics));
-            }
-        }
 
         public ICommand AddBuyerCommand { get; private set; }
         public ICommand RemoveBuyerCommand { get; private set; }
@@ -99,7 +87,6 @@ namespace ViewModel
         private string _district;
         private string _favouriteDrug;
         private string _message;
-        private string _statistics;
 
         public DrugViewModel(IDrugLaboratory model)
         {
@@ -117,8 +104,6 @@ namespace ViewModel
             UpdateBuyerCommand = new RelayCommand(UpdateBuyer);
             AllBuyersCommand = new RelayCommand(RefreshAll);
             BuyersByDrugCommand = new RelayCommand(ShowBuyersByDrug);
-            StatisticsCommand = new RelayCommand(ShowStatistics);
-
             StatisticsCommand = new RelayCommand(() => StatisticsRequested?.Invoke());
 
             RefreshAll();
@@ -242,25 +227,6 @@ namespace ViewModel
             {
                 Buyers.Add(buyer);
             }
-        }
-
-        private void ShowStatistics()
-        {
-            var statistics = _model.GetDistrictStatistics();
-
-            string statisticString = "";
-
-            foreach(var district in statistics)
-            {
-                statisticString += $"Район: {district.Key}\n";
-
-                foreach(var drug in district.Value)
-                {
-                    statisticString += $"  Котик: {drug.Key}, Количество: {drug.Value}\n";
-                }
-            }
-
-            Statistics = statisticString;
         }
     }
 }
