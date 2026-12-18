@@ -12,7 +12,7 @@ namespace Shared
         public event PropertyChangedEventHandler PropertyChanged;
         public int Id
         {
-            get 
+            get
             { 
                 return _id; 
             }

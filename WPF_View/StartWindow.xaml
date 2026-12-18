@@ -35,8 +35,9 @@
     </local:View.Resources>
 
     <Grid>
-        
-        <Image Source="/Images/background.png" Stretch="Fill"/>
+
+        <Image Source="/WPF_View;component/Images/Background.png"
+       Stretch="Fill"/>
 
         <Button x:Name="Start_Button" 
                 Style="{StaticResource ButtonStyle1}" 
